@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LogStream 50K</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <h1>LogStream <span class="badge">50K</span></h1>
+        <p>Zero-jank virtualized log inspector</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="streamStatus" class="status live">Live · 25/s</span>
+        <button id="pauseBtn" class="btn btn-sage" type="button">Pause stream</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Live statistics">
+      <div class="stat stat-pink">
+        <span class="stat-label">Total logs</span>
+        <strong id="statTotal">0</strong>
+      </div>
+      <div class="stat stat-lavender">
+        <span class="stat-label">Filtered count</span>
+        <strong id="statFiltered">0</strong>
+      </div>
+      <div class="stat stat-sage">
+        <span class="stat-label">Rendered DOM nodes</span>
+        <strong id="statDom">0</strong>
+        <small>hard cap 60</small>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters and search">
+      <div class="levels" role="group" aria-label="Filter by level">
+        <button class="chip" data-level="INFO" aria-pressed="true" type="button">INFO</button>
+        <button class="chip" data-level="WARN" aria-pressed="true" type="button">WARN</button>
+        <button class="chip" data-level="ERROR" aria-pressed="true" type="button">ERROR</button>
+        <button class="chip" data-level="DEBUG" aria-pressed="true" type="button">DEBUG</button>
+      </div>
+
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Search messages  ( press / )" autocomplete="off" spellcheck="false" aria-label="Search messages" />
+        <label class="chip regex-chip">
+          <input id="regexToggle" type="checkbox" />
+          <span>Regex</span>
+        </label>
+        <span id="matchCount" class="match-count">No search</span>
+        <button id="prevBtn" class="btn btn-ghost" type="button" disabled aria-label="Previous match">↑ Prev</button>
+        <button id="nextBtn" class="btn btn-ghost" type="button" disabled aria-label="Next match">↓ Next</button>
+      </div>
+    </section>
+
+    <section class="viewer-wrap">
+      <div class="columns" aria-hidden="true">
+        <span>Time</span><span>Level</span><span>Service</span><span>Message</span>
+      </div>
+
+      <div class="body">
+        <div id="scroller" class="scroller" tabindex="0" aria-label="Log viewer">
+          <div id="spacer" class="spacer">
+            <div id="rows" class="rows"></div>
+          </div>
+          <div id="emptyState" class="empty" hidden>No logs match the current level filter.</div>
+        </div>
+        <canvas id="rail" class="rail" aria-label="Incident rail: error and warning density" title="Incident rail: click to jump to where errors and warnings cluster"></canvas>
+      </div>
+
+      <button id="jumpBtn" class="jump" type="button" hidden>
+        ↓ Jump to Latest <span id="jumpBadge" class="jump-badge"></span>
+      </button>
+    </section>
+
+  </div>
+
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
