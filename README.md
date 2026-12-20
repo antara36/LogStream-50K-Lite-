@@ -216,7 +216,7 @@ Add the live URL, screenshots, or a short screen recording to this README before
 https://github.com/user-attachments/assets/691f38a8-1cad-4f55-bc10-1f7d0918a815
 
 ## Live Demo
-
+https://antara36.github.io/LogStream-50K-Lite-/
 
 ## Source Code
 https://github.com/antara36/LogStream-50K-Lite-.git
