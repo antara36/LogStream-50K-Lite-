@@ -190,7 +190,7 @@ Add the live URL, screenshots, or a short screen recording to this README before
 
 1. Initial Dashboard
 
-![FullScreen](screenshots/FullScreen.png)
+![InitialDashboard](screenshots/InitialDashboard.png)
 
 2. Log Level Filtering
 
@@ -213,10 +213,13 @@ Add the live URL, screenshots, or a short screen recording to this README before
 ![Ipad](screenshots/Ipad.png)
 
 ## Screen Recording
+https://github.com/user-attachments/assets/691f38a8-1cad-4f55-bc10-1f7d0918a815
 
 ## Live Demo
 
+
 ## Source Code
+https://github.com/antara36/LogStream-50K-Lite-.git
 
 ## Deploying Your Own Copy
 1. Fork or clone this repository.
